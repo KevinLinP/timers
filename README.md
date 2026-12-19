@@ -27,9 +27,14 @@ npm run lint    # Prettier + ESLint
 
 ## Deploy
 
+Pushing to `main` deploys hosting automatically (`.github/workflows/deploy.yml`): lint, check, test, build, then deploy to the live site. It needs the `FIREBASE_SERVICE_ACCOUNT_TIMERS_D2570` repo secret, which `npx firebase-tools init hosting:github` creates.
+
+Firestore rules aren't deployed by the workflow. Deploy them, or deploy everything by hand:
+
 ```bash
 npx firebase-tools login   # once per machine
 npm run deploy             # builds, then deploys hosting + Firestore rules
+npx firebase-tools deploy --only firestore:rules   # rules only
 ```
 
 Firebase project: `timers-d2570` (see `.firebaserc`; web config in `src/lib/firebase/config.ts`).
