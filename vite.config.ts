@@ -21,9 +21,27 @@ export default defineConfig({
 	],
 	test: {
 		expect: { requireAssertions: true },
-		// Simulated DOM only: no real-browser tests in this project.
-		environment: 'jsdom',
-		include: ['src/**/*.{test,spec}.{js,ts}'],
-		setupFiles: ['./src/vitest-setup.ts']
+		projects: [
+			{
+				// Svelte component tests: simulated DOM only, no real-browser tests in this project.
+				extends: './vite.config.ts',
+				test: {
+					name: 'component',
+					environment: 'jsdom',
+					include: ['src/**/*.svelte.{test,spec}.{js,ts}'],
+					setupFiles: ['./src/vitest-setup.ts']
+				}
+			},
+			{
+				// Pure logic tests.
+				extends: './vite.config.ts',
+				test: {
+					name: 'unit',
+					environment: 'node',
+					include: ['src/**/*.{test,spec}.{js,ts}'],
+					exclude: ['src/**/*.svelte.{test,spec}.{js,ts}']
+				}
+			}
+		]
 	}
 });

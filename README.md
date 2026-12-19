@@ -14,7 +14,6 @@ Personal web timer app: target-time and duration timers with pause/resume, synce
 
 ```bash
 npm install
-cp .env.example .env   # then fill in the Firebase web config
 npm run dev
 ```
 
@@ -33,4 +32,4 @@ npx firebase-tools login   # once per machine
 npm run deploy             # builds, then deploys hosting + Firestore rules
 ```
 
-Set the Firebase project ID in `.firebaserc` first.
+Firebase project: `timers-d2570` (see `.firebaserc`; web config in `src/lib/firebase/config.ts`).
