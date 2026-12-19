@@ -8,7 +8,7 @@ service cloud.firestore {
     function isOwner(uid) {
       return request.auth != null
         && request.auth.uid == uid
-        && uid == 'REPLACE_WITH_OWNER_UID';
+        && uid == 'hmfmO2h30Udp1SEtnWXcibrsZMt2';
     }
 
     function validTimer(t) {
