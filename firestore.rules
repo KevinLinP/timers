@@ -1,10 +1,27 @@
 rules_version = '2';
 
-// Deny everything for now. Phase 9c limits access to the owner's account.
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /{document=**} {
-      allow read, write: if false;
+
+    // Only the owner's Google account may use the app. Set this to your UID
+    // (Firebase console → Authentication → Users → User UID).
+    function isOwner(uid) {
+      return request.auth != null
+        && request.auth.uid == uid
+        && uid == 'REPLACE_WITH_OWNER_UID';
     }
+
+    function validTimer(t) {
+      return t.label is string && t.label.size() > 0 && t.label.size() <= 100
+        && t.kind in ['target', 'duration']
+        && t.pauses is list && t.pauses.size() <= 500;
+    }
+
+    match /users/{uid}/timers/{timerId} {
+      allow read, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid) && validTimer(request.resource.data);
+    }
+
+    // Everything else is denied by default.
   }
 }
