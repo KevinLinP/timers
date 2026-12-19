@@ -3,8 +3,8 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Only the owner's Google account may use the app. Set this to your UID
-    // (Firebase console → Authentication → Users → User UID).
+    // Only the owner's Google account may use the app. Keep in sync with
+    // OWNER_UID in src/lib/firebase/owner.ts (a test checks they match).
     function isOwner(uid) {
       return request.auth != null
         && request.auth.uid == uid

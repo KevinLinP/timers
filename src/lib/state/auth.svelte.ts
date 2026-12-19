@@ -8,11 +8,14 @@ import {
 } from 'firebase/auth';
 import { FirebaseError } from 'firebase/app';
 import { auth } from '#lib/firebase/app.ts';
+import { isOwner } from '#lib/firebase/owner.ts';
 
 const provider = new GoogleAuthProvider();
 
 /** Codes that mean the user just closed the popup: not worth showing. */
 const SILENT_CODES = new Set(['auth/popup-closed-by-user', 'auth/cancelled-popup-request']);
+
+export const NOT_ALLOWED = 'This Google account isn’t allowed. Sign in with the owner’s account.';
 
 class AuthState {
 	/** undefined = still checking; null = signed out */
@@ -22,6 +25,13 @@ class AuthState {
 
 	constructor() {
 		onAuthStateChanged(auth, (u) => {
+			if (u && !isOwner(u)) {
+				// Never let another account into the app; sign it straight back out.
+				this.user = null;
+				this.error = NOT_ALLOWED;
+				void signOut(auth);
+				return;
+			}
 			this.user = u;
 		});
 	}
