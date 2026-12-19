@@ -1,0 +1,10 @@
+rules_version = '2';
+
+// Deny everything for now. Phase 9c limits access to the owner's account.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
