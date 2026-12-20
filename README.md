@@ -27,6 +27,8 @@ npm run lint    # Prettier + ESLint
 
 ## Deploy
 
+Live at https://timers.klptos.org (also https://timers-d2570.web.app). The custom domain is a DNS-only (not proxied) Cloudflare CNAME to `timers-d2570.web.app`, and it's listed in Firebase Auth's authorized domains.
+
 Pushing to `main` deploys hosting automatically (`.github/workflows/deploy.yml`): lint, check, test, build, then deploy to the live site. It needs the `FIREBASE_SERVICE_ACCOUNT_TIMERS_D2570` repo secret, which `npx firebase-tools init hosting:github` creates.
 
 Firestore rules aren't deployed by the workflow. Deploy them, or deploy everything by hand:
