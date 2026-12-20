@@ -19,22 +19,16 @@
 
 {#if user === undefined}
 	<main class="flex min-h-dvh items-center justify-center">
-		<p class="text-neutral-500" aria-live="polite">Loading…</p>
+		<p class="text-neutral-400" aria-live="polite">Loading…</p>
 	</main>
 {:else if user === null}
 	<SignIn {onSignIn} {busy} {error} />
 {:else}
-	<header
-		class="flex items-center justify-between gap-4 border-b border-neutral-200 p-4 dark:border-neutral-800"
-	>
+	<header class="flex items-center justify-between gap-4 border-b border-neutral-800 p-4">
 		<h1 class="text-xl font-semibold tracking-tight">Timers</h1>
 		<div class="flex items-center gap-3 text-sm">
-			<span class="truncate text-neutral-500">{user.displayName ?? user.email}</span>
-			<button
-				type="button"
-				class="rounded-md px-2 py-1 hover:bg-neutral-100 dark:hover:bg-neutral-800"
-				onclick={onSignOut}
-			>
+			<span class="truncate text-neutral-400">{user.displayName ?? user.email}</span>
+			<button type="button" class="rounded-md px-2 py-1 hover:bg-neutral-800" onclick={onSignOut}>
 				Sign out
 			</button>
 		</div>

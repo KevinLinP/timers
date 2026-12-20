@@ -12,13 +12,13 @@
 	<h1 class="text-3xl font-semibold tracking-tight">Timers</h1>
 	<button
 		type="button"
-		class="rounded-lg bg-neutral-900 px-5 py-3 font-medium text-white hover:bg-neutral-700 disabled:opacity-50 dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200"
+		class="rounded-lg bg-neutral-100 px-5 py-3 font-medium text-neutral-900 hover:bg-neutral-300 disabled:bg-neutral-700 disabled:text-neutral-300"
 		disabled={busy}
 		onclick={onSignIn}
 	>
 		{busy ? 'Signing in…' : 'Sign in with Google'}
 	</button>
 	{#if error}
-		<p role="alert" class="text-sm text-red-600">{error}</p>
+		<p role="alert" class="text-sm text-red-400">{error}</p>
 	{/if}
 </main>

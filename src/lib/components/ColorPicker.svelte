@@ -4,7 +4,7 @@
 	let { value = $bindable(null) }: { value: string | null } = $props();
 
 	const ring =
-		'peer-checked:ring-2 peer-checked:ring-neutral-900 peer-checked:ring-offset-2 dark:peer-checked:ring-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4';
+		'peer-checked:ring-2 peer-checked:ring-white peer-checked:ring-offset-2 peer-checked:ring-offset-neutral-950 peer-focus-visible:outline-2 peer-focus-visible:outline-blue-400 peer-focus-visible:outline-offset-4';
 </script>
 
 <fieldset>
@@ -20,7 +20,7 @@
 			/>
 			<span
 				aria-hidden="true"
-				class="flex size-8 items-center justify-center rounded-full border border-neutral-300 text-neutral-400 dark:border-neutral-600 {ring}"
+				class="flex size-8 items-center justify-center rounded-full border border-neutral-500 text-neutral-400 {ring}"
 			>
 				∅
 			</span>

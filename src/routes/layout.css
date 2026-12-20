@@ -1,2 +1,19 @@
 @import 'tailwindcss';
 @plugin '@tailwindcss/forms';
+
+:root {
+	color-scheme: dark;
+}
+
+html {
+	background-color: var(--color-neutral-950);
+	color: var(--color-neutral-100);
+}
+
+body {
+	min-height: 100dvh;
+}
+
+:focus-visible {
+	outline-color: var(--color-blue-400);
+}

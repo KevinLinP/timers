@@ -46,9 +46,9 @@
 	}
 
 	const input =
-		'mt-1 block w-full rounded-lg border-neutral-300 dark:border-neutral-600 dark:bg-neutral-900';
+		'mt-1 block w-full rounded-lg border-neutral-500 bg-neutral-900 text-neutral-100 focus:border-blue-400 focus:ring-blue-400';
 	const segment =
-		'flex-1 cursor-pointer rounded-md px-3 py-2 text-center text-sm font-medium has-checked:bg-white has-checked:shadow-sm dark:has-checked:bg-neutral-700';
+		'flex-1 cursor-pointer rounded-md px-3 py-2 text-center text-sm font-medium has-checked:bg-neutral-600 has-checked:shadow-sm has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-blue-400';
 </script>
 
 <form class="mx-auto max-w-xl space-y-6 p-4" novalidate onsubmit={submit}>
@@ -57,7 +57,7 @@
 	{#if !editing}
 		<fieldset>
 			<legend class="sr-only">Timer type</legend>
-			<div class="flex gap-1 rounded-lg bg-neutral-100 p-1 dark:bg-neutral-800">
+			<div class="flex gap-1 rounded-lg bg-neutral-800 p-1">
 				<label class={segment}>
 					<input type="radio" class="sr-only" value="duration" bind:group={values.kind} />
 					Countdown
@@ -82,14 +82,14 @@
 				bind:value={values.label}
 			/>
 		</label>
-		{#if errors.label}<p id="label-error" class="mt-1 text-sm text-red-600">{errors.label}</p>{/if}
+		{#if errors.label}<p id="label-error" class="mt-1 text-sm text-red-400">{errors.label}</p>{/if}
 	</div>
 
 	{#if values.kind === 'duration'}
 		<fieldset aria-describedby={errors.duration ? 'duration-error' : undefined}>
 			<legend class="text-sm font-medium">Duration</legend>
 			<div class="mt-1 grid grid-cols-3 gap-2">
-				<label class="text-sm text-neutral-500">
+				<label class="text-sm text-neutral-400">
 					Hours<input
 						type="number"
 						min="0"
@@ -98,7 +98,7 @@
 						bind:value={values.hours}
 					/>
 				</label>
-				<label class="text-sm text-neutral-500">
+				<label class="text-sm text-neutral-400">
 					Minutes<input
 						type="number"
 						min="0"
@@ -107,7 +107,7 @@
 						bind:value={values.minutes}
 					/>
 				</label>
-				<label class="text-sm text-neutral-500">
+				<label class="text-sm text-neutral-400">
 					Seconds<input
 						type="number"
 						min="0"
@@ -117,7 +117,7 @@
 					/>
 				</label>
 			</div>
-			{#if errors.duration}<p id="duration-error" class="mt-1 text-sm text-red-600">
+			{#if errors.duration}<p id="duration-error" class="mt-1 text-sm text-red-400">
 					{errors.duration}
 				</p>{/if}
 		</fieldset>
@@ -129,7 +129,11 @@
 			</label>
 
 			<label class="flex items-center gap-2">
-				<input type="checkbox" class="rounded" bind:checked={values.repeat} />
+				<input
+					type="checkbox"
+					class="rounded border-neutral-500 bg-neutral-900 text-blue-500 focus:ring-blue-400"
+					bind:checked={values.repeat}
+				/>
 				<span class="text-sm font-medium">Repeat</span>
 			</label>
 
@@ -140,7 +144,7 @@
 						{#each WEEK_ORDER as day (day)}
 							<button
 								type="button"
-								class="flex-1 rounded-md border border-neutral-300 py-2 text-sm aria-pressed:border-neutral-900 aria-pressed:bg-neutral-900 aria-pressed:text-white dark:border-neutral-600 dark:aria-pressed:border-white dark:aria-pressed:bg-white dark:aria-pressed:text-neutral-900"
+								class="flex-1 rounded-md border border-neutral-500 py-2 text-sm aria-pressed:border-neutral-100 aria-pressed:bg-neutral-100 aria-pressed:text-neutral-900"
 								aria-pressed={values.days.includes(day)}
 								onclick={() => toggleDay(day)}
 							>
@@ -148,7 +152,7 @@
 							</button>
 						{/each}
 					</div>
-					{#if errors.days}<p class="mt-1 text-sm text-red-600">{errors.days}</p>{/if}
+					{#if errors.days}<p class="mt-1 text-sm text-red-400">{errors.days}</p>{/if}
 				</fieldset>
 			{:else}
 				<label class="block">
@@ -157,7 +161,7 @@
 				</label>
 			{/if}
 
-			{#if errors.when}<p class="text-sm text-red-600">{errors.when}</p>{/if}
+			{#if errors.when}<p class="text-sm text-red-400">{errors.when}</p>{/if}
 		</div>
 	{/if}
 
@@ -167,14 +171,14 @@
 	<div class="flex justify-end gap-2 pt-2">
 		<button
 			type="button"
-			class="rounded-lg px-4 py-2 font-medium hover:bg-neutral-100 dark:hover:bg-neutral-800"
+			class="rounded-lg px-4 py-2 font-medium hover:bg-neutral-800"
 			onclick={onCancel}
 		>
 			Cancel
 		</button>
 		<button
 			type="submit"
-			class="rounded-lg bg-neutral-900 px-4 py-2 font-medium text-white hover:bg-neutral-700 dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200"
+			class="rounded-lg bg-neutral-100 px-4 py-2 font-medium text-neutral-900 hover:bg-neutral-300"
 		>
 			{editing ? 'Save' : 'Create'}
 		</button>

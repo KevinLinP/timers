@@ -19,7 +19,7 @@ export const COLOR_KEYS = Object.keys(COLORS) as ColorKey[];
 export function accentClass(color: string | null): string {
 	return color !== null && color in COLORS
 		? COLORS[color as ColorKey].accent
-		: 'border-l-neutral-300 dark:border-l-neutral-700';
+		: 'border-l-neutral-500';
 }
 
 export const ICON_PRESETS = [

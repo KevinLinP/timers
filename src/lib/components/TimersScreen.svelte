@@ -69,21 +69,21 @@
 {:else}
 	<main class="mx-auto max-w-xl space-y-4 p-4">
 		{#if timers.error}
-			<p role="alert" class="text-sm text-red-600">{timers.error}</p>
+			<p role="alert" class="text-sm text-red-400">{timers.error}</p>
 		{/if}
 
 		<button
 			type="button"
-			class="w-full rounded-xl border-2 border-dashed border-neutral-300 py-3 font-medium text-neutral-600 hover:bg-neutral-50 dark:border-neutral-700 dark:text-neutral-300 dark:hover:bg-neutral-900"
+			class="w-full rounded-xl border-2 border-dashed border-neutral-500 py-3 font-medium text-neutral-300 hover:bg-neutral-900"
 			onclick={() => (editing = { mode: 'new' })}
 		>
 			+ New timer
 		</button>
 
 		{#if !timers.loaded}
-			<p class="text-neutral-500">Loading…</p>
+			<p class="text-neutral-400">Loading…</p>
 		{:else if sorted.length === 0}
-			<p class="text-neutral-500">No timers yet.</p>
+			<p class="text-neutral-400">No timers yet.</p>
 		{:else}
 			<ul class="space-y-3">
 				{#each sorted as timer (timer.id)}

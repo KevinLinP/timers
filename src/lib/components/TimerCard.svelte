@@ -76,9 +76,9 @@
 
 	const timeClass = $derived(
 		view.status === 'overtime'
-			? 'text-red-600 dark:text-red-400'
+			? 'text-red-400'
 			: view.status === 'paused' || view.status === 'done' || view.status === 'idle'
-				? 'text-neutral-400 dark:text-neutral-500'
+				? 'text-neutral-400'
 				: ''
 	);
 </script>
@@ -86,7 +86,7 @@
 <article
 	aria-label={timer.label}
 	data-status={view.status}
-	class="rounded-xl border border-l-8 border-neutral-200 bg-white p-4 shadow-sm dark:border-neutral-800 dark:bg-neutral-900 {accentClass(
+	class="rounded-xl border border-l-8 border-neutral-800 bg-neutral-900 p-4 shadow-sm {accentClass(
 		timer.color
 	)}"
 >
@@ -95,21 +95,13 @@
 			<h2 class="truncate font-medium">
 				{#if timer.icon}<span aria-hidden="true" class="mr-1">{timer.icon}</span>{/if}{timer.label}
 			</h2>
-			{#if subtitle}<p class="text-sm text-neutral-500">{subtitle}</p>{/if}
+			{#if subtitle}<p class="text-sm text-neutral-400">{subtitle}</p>{/if}
 		</div>
-		<div class="flex shrink-0 gap-1 text-sm text-neutral-500">
-			<button
-				type="button"
-				class="rounded-md px-2 py-1 hover:bg-neutral-100 dark:hover:bg-neutral-800"
-				onclick={onEdit}
-			>
+		<div class="flex shrink-0 gap-1 text-sm text-neutral-400">
+			<button type="button" class="rounded-md px-2 py-1 hover:bg-neutral-800" onclick={onEdit}>
 				Edit
 			</button>
-			<button
-				type="button"
-				class="rounded-md px-2 py-1 hover:bg-neutral-100 dark:hover:bg-neutral-800"
-				onclick={onDelete}
-			>
+			<button type="button" class="rounded-md px-2 py-1 hover:bg-neutral-800" onclick={onDelete}>
 				Delete
 			</button>
 		</div>
@@ -128,8 +120,8 @@
 				<button
 					type="button"
 					class={i === 0
-						? 'rounded-lg bg-neutral-900 px-4 py-2 font-medium text-white hover:bg-neutral-700 dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200'
-						: 'rounded-lg border border-neutral-300 px-4 py-2 font-medium hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800'}
+						? 'rounded-lg bg-neutral-100 px-4 py-2 font-medium text-neutral-900 hover:bg-neutral-300'
+						: 'rounded-lg border border-neutral-500 px-4 py-2 font-medium hover:bg-neutral-800'}
 					onclick={() => onAction(action)}
 				>
 					{LABELS[action]}
