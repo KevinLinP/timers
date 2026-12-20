@@ -1,0 +1,14 @@
+// Cloudflare Workers static-assets hosting for the built SPA.
+// Firestore and Auth stay on Firebase; only the static files are served here.
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "timers",
+	"account_id": "c438970c7beba6d9c2f54f854d97ec6e",
+	"compatibility_date": "2026-12-17",
+	"assets": {
+		"directory": "./build",
+		"not_found_handling": "single-page-application"
+	},
+	"routes": [{ "pattern": "timers.klptos.org", "custom_domain": true }],
+	"workers_dev": true
+}

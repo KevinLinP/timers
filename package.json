@@ -18,7 +18,8 @@
 		"format": "prettier --write .",
 		"test:unit": "vitest",
 		"test": "npm run test:unit -- --run",
-		"deploy": "npm run build && npx firebase-tools deploy"
+		"deploy": "npm run build && wrangler deploy",
+		"deploy:rules": "npx firebase-tools deploy --only firestore"
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
@@ -45,7 +46,8 @@
 		"typescript": "^6.0.3",
 		"typescript-eslint": "^8.72.2",
 		"vite": "^8.3.8",
-		"vitest": "^5.1.0"
+		"vitest": "^5.1.0",
+		"wrangler": "^4.176.0"
 	},
 	"dependencies": {
 		"firebase": "^13.5.1"

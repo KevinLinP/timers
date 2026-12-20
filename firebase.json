@@ -1,26 +1,4 @@
 {
-	"hosting": {
-		"site": "timers-d2570",
-		"public": "build",
-		"ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
-		"rewrites": [
-			{
-				"source": "**",
-				"destination": "/index.html"
-			}
-		],
-		"headers": [
-			{
-				"source": "/_app/immutable/**",
-				"headers": [
-					{
-						"key": "Cache-Control",
-						"value": "public, max-age=31536000, immutable"
-					}
-				]
-			}
-		]
-	},
 	"firestore": {
 		"rules": "firestore.rules",
 		"indexes": "firestore.indexes.json"

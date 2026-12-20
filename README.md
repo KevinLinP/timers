@@ -27,16 +27,17 @@ npm run lint    # Prettier + ESLint
 
 ## Deploy
 
-Live at https://timers.klptos.org (also https://timers-d2570.web.app). The custom domain is a DNS-only (not proxied) Cloudflare CNAME to `timers-d2570.web.app`, and it's listed in Firebase Auth's authorized domains.
+Live at https://timers.klptos.org, served by Cloudflare Workers static assets (`wrangler.jsonc`). Firestore and Auth stay on Firebase; `timers.klptos.org` is listed in Firebase Auth's authorized domains. Cache headers live in `static/_headers`.
 
-Pushing to `main` deploys hosting automatically (`.github/workflows/deploy.yml`): lint, check, test, build, then deploy to the live site. It needs the `FIREBASE_SERVICE_ACCOUNT_TIMERS_D2570` repo secret, which `npx firebase-tools init hosting:github` creates.
+Pushing to `main` deploys automatically (`.github/workflows/deploy.yml`): lint, check, test, build, then `wrangler deploy`. It needs a `CLOUDFLARE_API_TOKEN` repo secret (a Cloudflare API token from the "Edit Cloudflare Workers" template, scoped to this account and the `klptos.org` zone).
 
-Firestore rules aren't deployed by the workflow. Deploy them, or deploy everything by hand:
+Firestore rules aren't deployed by the workflow. By hand:
 
 ```bash
-npx firebase-tools login   # once per machine
-npm run deploy             # builds, then deploys hosting + Firestore rules
-npx firebase-tools deploy --only firestore:rules   # rules only
+npx wrangler login               # once per machine
+npm run deploy                   # builds, then deploys the site to Cloudflare
+npx firebase-tools login         # once per machine
+npm run deploy:rules             # Firestore rules + indexes
 ```
 
 Firebase project: `timers-d2570` (see `.firebaserc`; web config in `src/lib/firebase/config.ts`).
