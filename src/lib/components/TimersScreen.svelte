@@ -1,10 +1,13 @@
 <script lang="ts">
+	import type { Sound } from '../alerts/sound';
 	import type { NewTimer } from '../data/repo';
+	import type { AlertSettings as AlertSettingsState } from '../state/alert-settings.svelte';
 	import type { TimerAction, TimersState } from '../state/timers.svelte';
 	import type { TimerPatch } from '../timers/actions';
 	import type { FormResult } from '../timers/form';
 	import { sortTimers } from '../timers/sort';
 	import type { Timer } from '../timers/types';
+	import AlertSettings from './AlertSettings.svelte';
 	import TimerCard from './TimerCard.svelte';
 	import TimerForm from './TimerForm.svelte';
 
@@ -14,13 +17,16 @@
 		/** device time zone */
 		timeZone: string;
 		confirmDelete?: (timer: Timer) => boolean;
+		/** alert toggles; hidden when not given */
+		alerts?: { settings: AlertSettingsState; sound: Sound };
 	};
 
 	let {
 		timers,
 		now,
 		timeZone,
-		confirmDelete = (timer) => confirm(`Delete “${timer.label}”?`)
+		confirmDelete = (timer) => confirm(`Delete “${timer.label}”?`),
+		alerts
 	}: Props = $props();
 
 	let editing = $state<{ mode: 'new' } | { mode: 'edit'; id: string } | null>(null);
@@ -98,6 +104,10 @@
 					</li>
 				{/each}
 			</ul>
+		{/if}
+
+		{#if alerts}
+			<AlertSettings settings={alerts.settings} sound={alerts.sound} />
 		{/if}
 	</main>
 {/if}
