@@ -21,7 +21,7 @@ describe('initialFormValues', () => {
 			time: '09:00',
 			date: '2026-06-01',
 			repeat: false,
-			days: [0, 1, 2, 3, 4, 5, 6]
+			days: []
 		});
 	});
 

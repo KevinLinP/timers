@@ -76,8 +76,13 @@ describe('TimerForm: create', () => {
 		await fireEvent.input(screen.getByLabelText('Time'), { target: { value: '07:15' } });
 		await userEvent.click(screen.getByRole('checkbox', { name: 'Repeat' }));
 		expect(screen.queryByLabelText('Date')).not.toBeInTheDocument();
-		await userEvent.click(screen.getByRole('button', { name: 'Sat' }));
-		await userEvent.click(screen.getByRole('button', { name: 'Sun' }));
+		for (const day of ['Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri']) {
+			expect(screen.getByRole('button', { name: day })).toHaveAttribute('aria-pressed', 'false');
+		}
+		for (const day of ['Mon', 'Tue', 'Wed', 'Thu', 'Fri']) {
+			await userEvent.click(screen.getByRole('button', { name: day }));
+		}
+		expect(screen.getByRole('button', { name: 'Mon' })).toHaveAttribute('aria-pressed', 'true');
 		expect(screen.getByRole('button', { name: 'Sat' })).toHaveAttribute('aria-pressed', 'false');
 		await userEvent.click(screen.getByRole('button', { name: 'Create' }));
 

@@ -62,7 +62,7 @@ export function initialFormValues(
 		seconds: 0,
 		time: `${pad(next.hour)}:00`,
 		repeat: false,
-		days: [...ALL_DAYS],
+		days: [],
 		date: dateString(next)
 	};
 	if (!timer) return values;
