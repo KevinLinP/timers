@@ -29,9 +29,9 @@ npm run lint    # Prettier + ESLint
 
 Live at https://timers.klptos.org, served by Cloudflare Workers static assets (`wrangler.jsonc`). Firestore and Auth stay on Firebase; `timers.klptos.org` is listed in Firebase Auth's authorized domains. Cache headers live in `static/_headers`.
 
-Pushing to `main` deploys automatically (`.github/workflows/deploy.yml`): lint, check, test, build, then `wrangler deploy`. It needs a `CLOUDFLARE_API_TOKEN` repo secret (a Cloudflare API token from the "Edit Cloudflare Workers" template, scoped to this account and the `klptos.org` zone).
+Cloudflare Workers Builds watches this repo and deploys every push to `main`. Its build command is `npm run lint && npm run check && npm test && npm run build`, then `npx wrangler deploy`; those settings live in the Cloudflare dashboard (Worker `timers` → Settings → Builds), not in the repo. GitHub Actions (`.github/workflows/ci.yml`) runs the same checks on every push but doesn't deploy.
 
-Firestore rules aren't deployed by the workflow. By hand:
+Firestore rules are deployed by hand:
 
 ```bash
 npx wrangler login               # once per machine
