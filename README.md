@@ -25,6 +25,12 @@ npm run check   # svelte-check / TypeScript
 npm run lint    # Prettier + ESLint
 ```
 
+## Install and offline
+
+- The site is an installable app: `static/manifest.webmanifest` plus icons in `static/icons/` (source art: `static/icon.svg`).
+- `src/service-worker/` caches the built files and the app shell, so the app opens offline. Timers come from Firestore's own offline cache.
+- A new version is picked up the next time every tab of the app has been closed.
+
 ## Deploy
 
 Live at https://timers.klptos.org, served by Cloudflare Workers static assets (`wrangler.jsonc`). Firestore and Auth stay on Firebase; `timers.klptos.org` is listed in Firebase Auth's authorized domains. Cache headers live in `static/_headers`.
